@@ -1,0 +1,141 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{float} 
+
+% Configuration des marges
+\geometry{hmargin=2.5cm,vmargin=2.5cm}
+
+% Configuration des liens
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=cyan,
+}
+
+% Titre et Auteurs
+\title{\textbf{Rapport de Projet : Application de Gestion de Tâches}}
+\author{
+    \textbf{Étudiant 1 :} [Aris Bensadi] - [22410069] \\
+    \textbf{Étudiant 2 :} [Mohamed Chaib Setti] - [22310564]
+}
+\date{\today}
+
+\begin{document}
+
+% 1. Génère le titre (Page de garde)
+\maketitle
+
+% 2. Force le saut de page pour isoler le titre
+\thispagestyle{empty} 
+\newpage 
+
+% 3. Génère la table des matières sur une nouvelle page
+\tableofcontents
+\newpage 
+
+\section{Introduction}
+Ce rapport présente les fonctionnalités de notre application mobile de gestion de tâches ("Todo List"). L'objectif principal était de fournir une interface utilisateur intuitive et fluide permettant la création de comptes, l'organisation de tâches quotidiennes, ainsi que l'utilisation de fonctionnalités avancées telles que l'ajout de médias et l'exportation de documents.
+
+\section{Gestion de compte}
+L'application propose un système complet de gestion de profil, sécurisant l'accès aux données personnelles de l'utilisateur.
+
+\subsection{Connexion (SignIn)}
+L'écran de connexion est le point d'entrée de l'application. Il permet à l'utilisateur de saisir ses identifiants. Si ces derniers sont corrects, l'accès à l'espace personnel est autorisé. Dans le cas contraire, un message d'erreur explicite informe l'utilisateur du problème (mot de passe erroné ou utilisateur inconnu).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.25\textwidth]{signin.png}
+    \caption{Écran de connexion (SignIn)}
+\end{figure}
+
+Une fois l'authentification réussie, l'utilisateur est dirigé vers son écran d'accueil personnalisé :
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.25\textwidth]{home.png}
+    \caption{Écran d'accueil après connexion}
+\end{figure}
+
+\subsection{Inscription (SignUp)}
+Pour les nouveaux utilisateurs, un formulaire d'inscription est disponible. L'application vérifie la validité des informations saisies en temps réel, s'assurant par exemple que tous les champs sont remplis et que le mot de passe respecte une longueur minimale de sécurité avant de valider la création du compte.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.25\textwidth]{signup.png}
+    \caption{Écran d'inscription (SignUp)}
+\end{figure}
+
+\subsection{Déconnexion (SignOut)}
+Depuis son espace personnel, l'utilisateur a la possibilité de se déconnecter à tout moment. Cette action ferme la session en cours de manière sécurisée et renvoie l'utilisateur vers l'écran d'authentification.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.25\textwidth]{signout.png}
+    \caption{Écran de profil et déconnexion}
+\end{figure}
+
+\subsection{Suppression de compte (Delete Account)}
+L'utilisateur possède le contrôle total sur ses données, incluant la possibilité de supprimer définitivement son compte. Pour prévenir toute suppression accidentelle, une fenêtre de confirmation (modale) apparaît obligatoirement pour valider cette action irréversible.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.25\textwidth]{delete_account.png}
+    \caption{Modale de confirmation de suppression}
+\end{figure}
+
+\section{Gestion des TodoLists}
+Le cœur de l'application réside dans la gestion des listes de tâches. L'écran principal offre une vue d'ensemble de toutes les listes créées par l'utilisateur. Il permet d'ajouter de nouvelles listes rapidement ou de supprimer celles qui sont devenues obsolètes.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.25\textwidth]{lists.png}
+    \caption{Liste des TodoLists et progressions}
+\end{figure}
+
+\section{Fonctionnalités Avancées et Optionnelles}
+
+\subsection{Indicateurs de progression}
+Afin d'aider l'utilisateur à suivre son avancement, des barres de progression visuelles ont été intégrées :
+\begin{itemize}
+    \item Une jauge globale indique l'avancement général sur l'ensemble des projets.
+    \item Chaque liste possède sa propre jauge, se remplissant automatiquement au fur et à mesure que les tâches sont cochées.
+\end{itemize}
+
+\subsection{Filtres, Actions de masse et Images}
+L'interface de détail d'une liste a été enrichie pour améliorer la productivité :
+\begin{itemize}
+    \item \textbf{Filtres :} L'utilisateur peut trier ses tâches pour n'afficher que celles "En cours" ou celles déjà "Terminées".
+    \item \textbf{Actions rapides :} Des boutons permettent de cocher ou décocher l'intégralité d'une liste en un seul geste.
+    \item \textbf{Images :} Pour rendre les listes plus visuelles, il est possible d'illustrer une tâche en important une image directement depuis la galerie du téléphone.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.25\textwidth]{details.png}
+    \caption{Détails d'une liste avec filtres et images}
+    \label{fig:details}
+\end{figure}
+
+\subsection{Export PDF}
+Une fonctionnalité d'exportation permet de transformer n'importe quelle liste numérique en un document PDF. La mise en page est automatiquement adaptée pour ressembler à une "Checklist" papier, avec des cases à cocher et l'intégration des images associées, prête à être imprimée ou partagée.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{pdf.png}
+    \caption{Aperçu de l'export PDF généré}
+\end{figure}
+
+\section{Conclusion}
+Ce projet aboutit à une application fonctionnelle et complète. Elle répond aux besoins essentiels de gestion de tâches tout en offrant une expérience utilisateur enrichie par des fonctionnalités modernes comme la gestion de médias et l'exportation de documents, garantissant une utilisation fluide et intuitive.
+
+\end{document}
